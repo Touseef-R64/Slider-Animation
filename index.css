@@ -1,0 +1,259 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #f0f0f0;
+    overflow: hidden;
+}
+
+.slider-container {
+    width: 100%;
+    padding-left: 40px;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.slider {
+    display: flex;
+    align-items: end;
+    position: relative;
+    height: 300px;
+    width: 100%;
+    gap: 20px;
+    padding: 20px 40px;
+    transition: all 0.5s ease;
+}
+
+@keyframes fadeInRight {
+    0% {
+      transform: translateX(100%);
+      opacity: 0%;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 100%;
+    }
+  }
+
+
+.close-expand{
+    display: none;
+    position: absolute;
+    top: 46px;
+    right: 72px;
+    animation: 0.7s ease-out 0s 1 fadeInRight;
+
+}
+
+
+.card {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 10px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    cursor: pointer;
+    width: 30%; /* Each card takes 100% of the container width */
+    max-width: 300px; /* Set a maximum card width if needed */
+    background: linear-gradient(145deg, rgba(25,50,105,1) 0%, rgba(21,144,204,1) 100%);
+    text-align: left;
+    border-radius: 20px;
+    padding: 20px;
+    color: white;
+    height: 160px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.5s ease;
+    white-space: nowrap;
+    animation: 0.2s ease-in 0s 1 fadeInRight;
+}
+
+.cardItems {
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card-description{
+    width: 80%;
+    height: 0px;
+    overflow: hidden;
+    color: white;
+    white-space: pre-wrap;
+}
+
+.card p>span{
+    font-weight: bold;
+    
+}
+.card p {
+    color: white;
+    align-self: flex-start;
+    margin: 0px;
+}
+
+.card:hover .cardbutton {
+    height: 30px;
+}
+
+.cardbutton {
+    background: none;
+    border: none;
+    text-transform: capitalize;
+    font-size: 18px;
+    color: white;
+    height: 0px;
+    align-self: flex-start;
+    overflow: hidden;
+    transition: all 0.5s ease;
+}
+
+.card h2 {
+    align-self: flex-start;
+    font-size: 20px;
+    color: rgb(127, 182, 255);
+    font-weight: 500;
+    margin: 0px;
+}
+
+
+
+.cardimgContainer {
+    width: 100px;
+    height: 0px;
+    transition: all 0.5s ease;
+    position: relative;
+    display: flex;
+    justify-content: flex-end; /* Horizontally center the content */
+    align-items: end; /* Vertically center the content */
+
+
+}
+
+.cardimgContainer>img {
+    object-fit: contain;
+    width: 100%;
+    /* position: absolute; */
+    max-width: 100%;
+    /* transform: scale(0.2); */
+    transition: all 0.5s ease;
+    bottom: 0;
+}
+
+
+.btncontainer{
+    display: flex;
+    align-items: center;
+    width: 90%;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 10px 20px;
+}
+
+.btncontainer>button {
+    background: none;
+    border: none;
+    font-size: 20px;
+}
+
+.card.active-card .cardimgContainer {
+     /* Increase the vertical scale as needed */
+     width: 80%;
+}
+
+
+
+/* Your existing CSS styles here */
+
+/* Hide the expanded card initially */
+.expanded-card {
+    display: none;
+    position: absolute;
+    
+    z-index: 999;
+}
+
+.expanded-card .content {
+    margin: 20px;
+    border-radius: 5px;
+}
+
+.card.hidden {
+    transform: translate(0, 10px) scale(0.9);
+    opacity: 0.2;
+}
+
+.card.expanded {
+    position: absolute;
+    height: 100vh;
+    width: 100vw;
+    max-width: none;
+    flex-direction: row;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+    transition: all 0.5s ease;
+    justify-content: flex-start;
+    border-radius: 10vw;
+}
+
+.card.expanded .card-description{
+    height: fit-content;
+}
+
+.card.expanded>.cardimgContainer{
+    width: 100%;
+    max-width: 400px;
+    margin-top: 100px;
+}
+
+.card.expanded > .cardItems{
+    padding: 30px 50px;
+}
+
+.card.expanded h2 {
+    font-size: 44px;
+    font-weight: 700;
+
+}
+
+.close-expand.show {
+    display: block;
+    cursor: pointer;
+}
+
+.card.expanded .cardbutton {
+    display: none;
+}
+
+.sidebar{
+    width: 0px;
+
+    height: 0px;
+}
+
+.sidebar.shown{
+    width:100px;
+    height: 80vh;
+}
+
+.expanded-card .sidebar {
+    background-color: #f0f0f0;
+    width: 30%;
+    height: 100%;
+    float: right;
+    padding: 20px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* Add any additional styles as needed */
